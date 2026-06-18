@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Task Manager</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+     background:linear-gradient(135deg,#667eea,#764ba2);
+}
+
+.container{
+    width:100%;
+    max-width:600px;
+    background:rgba(255,255,255,0.15);
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+.header{
+    text-align:center;
+    margin: bottom 25px;
+}
+
+.header h1{
+    color:#333;
+    margin-bottom:8px;
+}
+
+.header p{
+    color:#777;
+}
+
+.input-area{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.input-area input{
+    flex:1;
+    padding:14px;
+    border:2px solid #e5e7eb;
+    border-radius:12px;
+    outline:none;
+    font-size:15px;
+}
+
+.input-area input:focus{
+    border-color:#4f46e5;
+}
+
+.add-btn{
+    background:#4f46e5;
+    color:white;
+    border:none;
+    padding:14px 22px;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.add-btn:hover{
+    background:#4338ca;
+}
+
+.stats{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.box{
+    flex:1;
+    text-align:center;
+    background:#f8fafc;
+    margin:0 5px;
+    padding:15px;
+    border-radius:12px;
+}
+
+.box h2{
+    color:#4f46e5;
+}
+
+.task-list{
+    list-style:none;
+}
+
+.task{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:#f8fafc;
+    padding:14px;
+    border-radius:12px;
+    margin-bottom:10px;
+    border-left:5px solid #4f46e5;
+}
+
+.task.completed{
+    opacity:0.7;
+    border-left-color:#22c55e;
+}
+
+.task.completed .text{
+    text-decoration:line-through;
+}
+
+.left{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.text{
+    font-size:15px;
+}
+
+.delete{
+    background:#ef4444;
+    color:white;
+    border:none;
+    padding:8px 12px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.delete:hover{
+    background:#dc2626;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+
+        <div class="header">
+            <h1>📋 Task Manager</h1>
+            <p>Stay organized and productive</p>
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="taskInput" placeholder="Enter a task...">
+            <button class="add-btn" onclick="addTask()">Add</button>
+        </div>
+
+        <div class="stats">
+            <div class="box">
+                <h2 id="total">0</h2>
+                <p>Total</p>
+            </div>
+
+            <div class="box">
+                <h2 id="completed">0</h2>
+                <p>Completed</p>
+            </div>
+
+            <div class="box">
+                <h2 id="pending">0</h2>
+                <p>Pending</p>
+            </div>
+        </div>
+
+        <ul class="task-list" id="taskList"></ul>
+
+    </div>
+</div>
+
+<script>
+const taskInput = document.getElementById("taskInput");
+const taskList = document.getElementById("taskList");
+
+taskInput.addEventListener("keypress", e => {
+    if(e.key === "Enter") addTask();
+});
+
+function addTask(){
+    let text = taskInput.value.trim();
+
+    if(text === "") return;
+
+    const li = document.createElement("li");
+    li.className = "task";
+
+    li.innerHTML = `
+        <div class="left">
+            <input type="checkbox">
+            <span class="text">${text}</span>
+        </div>
+        <button class="delete">Delete</button>
+    `;
+
+    const checkbox = li.querySelector("input");
+
+    checkbox.addEventListener("change", () => {
+        li.classList.toggle("completed");
+        updateStats();
+    });
+
+    li.querySelector(".delete").addEventListener("click", () => {
+        li.remove();
+        updateStats();
+    });
+
+    taskList.appendChild(li);
+
+    taskInput.value = "";
+    updateStats();
+}
+
+function updateStats(){
+    const tasks = document.querySelectorAll(".task");
+    const completed = document.querySelectorAll(".task.completed");
+
+    document.getElementById("total").textContent = tasks.length;
+    document.getElementById("completed").textContent = completed.length;
+    document.getElementById("pending").textContent =
+        tasks.length - completed.length;
+}
+</script>
+
+</body>
+</html>
